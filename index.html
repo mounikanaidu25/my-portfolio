@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h2>MyPortfolio</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Hello, I'm <span>Your Name</span></h1>
+        <h2>Student | Web Developer</h2>
+        <p>Welcome to my personal portfolio website.</p>
+        <a href="#about" class="btn">Explore My Portfolio</a>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I am a student interested in technology,
+            programming and web development.
+            I enjoy learning new skills and building projects.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="cards">
+            <div class="card">HTML</div>
+            <div class="card">CSS</div>
+            <div class="card">JavaScript</div>
+            <div class="card">Python</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Portfolio Website</h3>
+                <p>My first personal website.</p>
+            </div>
+            <div class="card">
+                <h3>Student Management</h3>
+                <p>A simple student management project.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p id="response"></p>
+    </section>
+
+    <footer>
+        <p>© 2026 My Portfolio | Created by Me</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+Step 4: Write CSS code
+Create another file named style.css.
+
+
+css
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+nav {
+    background: #14213d;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    background: linear-gradient(135deg, #14213d, #0077b6);
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero span {
+    color: #ffd166;
+}
+
+.hero p {
+    margin: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffd166;
+    color: #14213d;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+section:not(.hero) {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 25px;
+    color: #14213d;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    min-width: 150px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+form {
+    max-width: 450px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+button {
+    padding: 13px;
+    background: #14213d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background: #14213d;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+Step 5: Write JavaScript code
+Create script.js.
+
+
+javascript
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    document.getElementById("response").textContent =
+        "Thank you, " + name + "! Your message was entered successfully.";
+
+    contactForm.reset();
+});
+Note: This contact form demonstrates a frontend interaction. It does not actually send messages to your email.
+
+Step 6: Upload all files to GitHub
+For each file:
+
+Open your my-portfolio repository.
+
+Click Add file.
+
+Click Create new file.
+
+Enter the filename.
+
+Paste the corresponding code.
+
+Click Commit changes.
+
+Repeat for all three files.
+
+Step 7: Publish your website
+Open repository Settings.
+
+Select Pages.
+
+Under Build and deployment, select Deploy from a branch.
+
+Choose main.
+
+Choose / (root).
+
+Click Save.
+
+After deployment, your portfolio will be available at:
+
+https://YOUR-USERNAME.github.io/my-portfolio/
+
+Step 8: Your project checklist
+Project progress
+
+0/8
+
+Create GitHub account
+
+Create my-portfolio repository
+
+Create index.html
+
+Create style.css
+
+Create script.js
+
+Upload all three files
+
+Enable GitHub Pages
+
+Open and test my website
+Let's start together!
+First, tell me:
+
+Have you already created your GitHub account?
+
+
+Yes, I have a GitHub account
+
+No, I need to create an account
+
+I have an account, but don't know how to create a repository
+
+ChatGPT is AI and can make mistakes.
+
+New chat
+Images
+Plugins
+See plans and pricing
+Help
+
+Deep research
+Settings
+Get responses tailored to you
+Log in to get answers based on saved chats, plus create images and upload files.
+
+You’ll get smarter responses and can upload fil
